@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEAST BLOX STORE</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Orbitron',sans-serif;
+}
+
+body{
+background:#070707;
+color:white;
+overflow-x:hidden;
+}
+
+body::before{
+content:'';
+position:fixed;
+width:100%;
+height:100%;
+background:radial-gradient(circle, rgba(255,120,0,0.18), transparent 70%);
+z-index:-1;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:#111;
+border-bottom:2px solid #ff6a00;
+box-shadow:0 0 30px #ff6a00;
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.logo{
+font-size:32px;
+color:#ff7b00;
+text-shadow:0 0 15px #ff7b00;
+font-weight:bold;
+}
+
+nav a{
+color:white;
+margin-left:20px;
+text-decoration:none;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#ff7b00;
+}
+
+.hero{
+height:90vh;
+background:url('https://wallpapercave.com/wp/wp11773582.jpg') center/cover;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+position:relative;
+}
+
+.hero::before{
+content:'';
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.75);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+}
+
+.hero h1{
+font-size:70px;
+color:#ff7b00;
+text-shadow:0 0 20px #ff6a00;
+}
+
+.hero p{
+margin-top:20px;
+font-size:20px;
+color:#ddd;
+}
+
+.hero button{
+margin-top:30px;
+padding:16px 40px;
+border:none;
+border-radius:15px;
+background:linear-gradient(90deg,#ff5500,#ff9900);
+color:white;
+font-size:18px;
+cursor:pointer;
+box-shadow:0 0 20px #ff6a00;
+transition:0.3s;
+}
+
+.hero button:hover{
+transform:scale(1.08);
+}
+
+.promocao{
+margin:50px auto;
+width:90%;
+background:linear-gradient(90deg,#ff5500,#ff9900);
+padding:30px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 0 30px #ff6a00;
+}
+
+.promocao h2{
+font-size:40px;
+}
+
+.promocao p{
+margin-top:10px;
+font-size:18px;
+}
+
+.titulo{
+text-align:center;
+font-size:42px;
+margin-top:60px;
+color:#ff7b00;
+text-shadow:0 0 15px #ff7b00;
+}
+
+.catalogo{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+padding:60px 8%;
+}
+
+.card{
+background:#111;
+border:2px solid #ff6a00;
+border-radius:25px;
+overflow:hidden;
+transition:0.4s;
+box-shadow:0 0 25px rgba(255,106,0,0.25);
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.03);
+box-shadow:0 0 40px #ff6a00;
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card-content{
+padding:25px;
+}
+
+.card-content h2{
+color:#ff7b00;
+margin-bottom:10px;
+}
+
+.card-content p{
+color:#ccc;
+line-height:1.5;
+font-size:14px;
+}
+
+.preco{
+margin-top:20px;
+font-size:30px;
+color:#00ff88;
+text-shadow:0 0 10px #00ff88;
+}
+
+.buy{
+margin-top:20px;
+width:100%;
+padding:15px;
+border:none;
+border-radius:15px;
+background:linear-gradient(90deg,#ff5500,#ff9900);
+color:white;
+font-size:17px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.buy:hover{
+transform:scale(1.03);
+}
+
+.modal{
+display:none;
+position:fixed;
+z-index:999;
+left:0;
+top:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+}
+
+.modal-content{
+background:#111;
+margin:8% auto;
+padding:30px;
+width:90%;
+max-width:500px;
+border-radius:25px;
+border:2px solid #ff6a00;
+box-shadow:0 0 30px #ff6a00;
+text-align:center;
+}
+
+.modal-content h2{
+color:#ff7b00;
+margin-bottom:20px;
+}
+
+.modal-content input{
+width:100%;
+padding:15px;
+margin-top:15px;
+border:none;
+border-radius:12px;
+background:#222;
+color:white;
+}
+
+.finalizar{
+margin-top:20px;
+width:100%;
+padding:15px;
+border:none;
+border-radius:15px;
+background:linear-gradient(90deg,#ff5500,#ff9900);
+color:white;
+font-size:18px;
+cursor:pointer;
+}
+
+.fechar{
+float:right;
+font-size:28px;
+cursor:pointer;
+color:#ff7b00;
+}
+
+footer{
+margin-top:50px;
+padding:30px;
+text-align:center;
+background:#111;
+border-top:2px solid #ff6a00;
+color:#999;
+}
+
+@media(max-width:700px){
+
+.hero h1{
+font-size:42px;
+}
+
+.hero p{
+font-size:16px;
+}
+
+.promocao h2{
+font-size:28px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">BEAST BLOX STORE</div>
+
+<nav>
+<a href="#">Início</a>
+<a href="#promocoes">Promoções</a>
+<a href="#frutas">Frutas</a>
+<a href="#gamepass">Game Pass</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>BLOX FRUITS TECH STORE</h1>
+
+<p>Contas raras • Frutas míticas • Game Pass • Visual neon futurista</p>
+
+<button onclick="document.getElementById('frutas').scrollIntoView({behavior:'smooth'})">
+VER CATÁLOGO
+</button>
+
+</div>
+
+</section>
+
+<section class="promocao" id="promocoes">
+
+<h2>PROMOÇÃO RELÂMPAGO ⚡</h2>
+
+<p>Leopard + Dough + 2X Money com até 50% OFF</p>
+
+</section>
+
+<h1 class="titulo" id="frutas">CATÁLOGO DE FRUTAS</h1>
+
+<section class="promocao">
+<h2>SUPER PROMOÇÃO 🔥</h2>
+<p>Kitsune + Dragon + Dark Blade por apenas R$89,99</p>
+</section>
+
+<section class="promocao">
+<h2>PACK INICIANTE ⚡</h2>
+<p>Light + Ice + Fast Boats com 40% OFF</p>
+</section>
+
+<section class="promocao">
+<h2>PACK FARM 💸</h2>
+<p>2X Money + Buddha + 2X Mastery em promoção limitada</p>
+</section>
+
+<section class="catalogo">
+
+<div class="card">
+<img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/8/8b/RocketFruit.png">
+<div class="card-content">
+<h2>Rocket Fruit</h2>
+<p>Fruta básica para iniciantes.</p>
+<div class="preco">R$1,00</div>
+<button class="buy" onclick="abrirCompra('Rocket Fruit - R$1,00')">COMPRAR</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/f/f9/LightFruit.png">
+<div class="card-content">
+<h2>Light Fruit</h2>
+<p>Velocidade e farm rápido.</p>
+<div class="preco">R$4,99</div>
+<button class="buy" onclick="abrirCompra('Light Fruit - R$4,99')">COMPRAR</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/9/95/IceFruit.png">
+<div class="card-content">
+<h2>Ice Fruit</h2>
+<p>Congela inimigos facilmente.</p>
+<div class="preco">R$5,99</div>
+<button class="buy" onclick="abrirCompra('Ice Fruit - R$5,99')">COMPRAR</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/e/e5/FlameFruit.png">
+<div class="card-content">
+<h2>Flame Fruit</h2>
+<p>Poderes de fogo devastadores.</p>
+<div class="preco">R$6,99</div>
+<button class="buy" onclick="abrirCompra('Flame Fruit - R$6,99')">COMPRAR</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/7/7d/DoughFruit.png">
+<div class="card-content">
+<h2>Dough Fruit</h2>
+<p>Dough awaken extremamente forte.</p>
+<div class="preco">R$19,99</div>
+<button class="buy" onclick="abrirCompra('Dough Fruit - R$19,99')">COMPRAR</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/e/e6/LeopardFruit.png">
+<div class="card-content">
+<h2>Leopard Fruit</h2>
+<p>Uma das frutas mais raras do jogo.</p>
+<div class="preco">R$39,99</div>
+<button class="buy" onclick="abrirCompra('Leopard Fruit - R$39,99')">COMPRAR</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/c/c9/KitsuneFruit.png">
+<div class="card-content">
+<h2>Kitsune Fruit</h2>
+<p>Fruta mítica ultra rara.</p>
+<div class="preco">R$49,99</div>
+<button class="buy" onclick="abrirCompra('Kitsune Fruit - R$49,99')">COMPRAR</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/f/f5/DragonFruit.png">
+<div class="card-content">
+<h2>Dragon Fruit</h2>
+<p>Poder destrutivo lendário.</p>
+<div class="preco">R$59,99</div>
+<button class="buy" onclick="abrirCompra('Dragon Fruit - R$59,99')">COMPRAR</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/6/65/SpiritFruit.png">
+<div class="card-content">
+<h2>Spirit Fruit</h2>
+<p>Controle espiritual poderoso.</p>
+<div class="preco">R$34,99</div>
+<button class="buy" onclick="abrirCompra('Spirit Fruit - R$34,99')">COMPRAR</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/8/88/VenomFruit.png">
+<div class="card-content">
+<h2>Venom Fruit</h2>
+<p>Dano venenoso absurdo.</p>
+<div class="preco">R$29,99</div>
+<button class="buy" onclick="abrirCompra('Venom Fruit - R$29,99')">COMPRAR</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/5/5b/MammothFruit.png">
+<div class="card-content">
+<h2>Mammoth Fruit</h2>
+<p>Transformação gigante poderosa.</p>
+<div class="preco">R$27,99</div>
+<button class="buy" onclick="abrirCompra('Mammoth Fruit - R$27,99')">COMPRAR</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://static.wikia.nocookie.net/roblox-blox-piece/images/8/82/BuddhaFruit.png">
+<div class="card-content">
+<h2>Buddha Fruit</h2>
+<p>Excelente para farm e raids.</p>
+<div class="preco">R$24,99</div>
+<button class="buy" onclick="abrirCompra('Buddha Fruit - R$24,99')">COMPRAR</button>
+</div>
+</div>
+
+</section>
+
+<h1 class="titulo" id="gamepass">GAME PASS</h1>
+
+<section class="catalogo">
+
+<div class="card">
+<img src="https://cdn-icons-png.flaticon.com/512/3523/3523063.png">
+<div class="card-content">
+<h2>2X Money Pass</h2>
+<p>Ganhe dinheiro mais rápido.</p>
+<div class="preco">R$8,99</div>
+<button class="buy" onclick="abrirCompra('2X Money Pass - R$8,99')">COMPRAR</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://cdn-icons-png.flaticon.com/512/1006/1006555.png">
+<div class="card-content">
+<h2>2X Mastery Pass</h2>
+<p>Up de mastery acelerado.</p>
+<div class="preco">R$10,99</div>
+<button class="buy" onclick="abrirCompra('2X Mastery Pass - R$10,99')">COMPRAR</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://cdn-icons-png.flaticon.com/512/1040/1040230.png">
+<div class="card-content">
+<h2>Fast Boats Pass</h2>
+<p>Barcos rápidos desbloqueados.</p>
+<div class="preco">R$6,99</div>
+<button class="buy" onclick="abrirCompra('Fast Boats Pass - R$6,99')">COMPRAR</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://cdn-icons-png.flaticon.com/512/545/545680.png">
+<div class="card-content">
+<h2>Dark Blade Pass</h2>
+<p>Espada lendária desbloqueada.</p>
+<div class="preco">R$24,99</div>
+<button class="buy" onclick="abrirCompra('Dark Blade Pass - R$24,99')">COMPRAR</button>
+</div>
+</div>
+
+</section>
+
+<div id="modalCompra" class="modal">
+
+<div class="modal-content">
+
+<span class="fechar" onclick="fecharCompra()">&times;</span>
+
+<h2>FINALIZAR COMPRA</h2>
+
+<p id="produtoSelecionado"></p>
+
+<input type="text" placeholder="Seu nome">
+
+<input type="text" placeholder="Seu Discord ou WhatsApp">
+
+<input type="email" placeholder="Seu email">
+
+<select style="width:100%;padding:15px;margin-top:15px;border:none;border-radius:12px;background:#222;color:white;">
+<option>Escolha a forma de pagamento</option>
+<option>PIX</option>
+<option>Cartão de Crédito</option>
+<option>Boleto Bancário</option>
+<option>PayPal</option>
+</select>
+
+<button class="finalizar">IR PARA PAGAMENTO</button>
+
+</div>
+
+</div>
+
+<footer>
+
+© 2026 BEAST BLOX STORE • FUTURISTIC EDITION
+
+</footer>
+
+<script>
+
+function abrirCompra(produto){
+document.getElementById('modalCompra').style.display='block';
+document.getElementById('produtoSelecionado').innerText='Produto: '+produto;
+}
+
+function fecharCompra(){
+document.getElementById('modalCompra').style.display='none';
+}
+
+window.onclick=function(event){
+let modal=document.getElementById('modalCompra');
+if(event.target==modal){
+modal.style.display='none';
+}
+}
+
+</script>
+
+</body>
+</html>
